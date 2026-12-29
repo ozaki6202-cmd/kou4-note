@@ -135,6 +135,63 @@ function lessonBody(l) {
   ].filter(Boolean);
 }
 
+// ---- 深掘り ----
+// 同じ内容の類題。未挑戦や定着していない問題を先に選ぶ
+function similarIds(q, n = 3) {
+  const same = [...QUESTIONS.values()].filter((o) => o.lesson === q.lesson && o.id !== q.id && !o.generator);
+  // 類題は固定問題から選ぶ（計算問題は解き直すたびに数値が変わる）
+  return prioritize(same.map((o) => o.id)).slice(0, n);
+}
+
+// value: 利用者が選んだ答え（分からない場合は null）
+function deepDive(q, value, onSimilar) {
+  const lesson = LESSONS.find((l) => l.id === q.lesson);
+  const deep = DEEP[q.lesson];
+  const list = (title, items) => [el("h3", {}, title), el("ul", {}, items.map((t) => el("li", {}, t)))];
+  // 選んだ誤答が正答になる、同じ内容の問題（混同の手がかり）
+  const mixedUp = value === null || value === undefined ? [] : [...QUESTIONS.values()]
+    .filter((o) => o.lesson === q.lesson && o.id !== q.id && o.correct === value).slice(0, 2);
+  const similar = similarIds(q);
+  return el("div", { class: "deep" },
+    mixedUp.length ? [el("h3", {}, "何と取り違えたか"),
+      el("p", {}, `選んだ「${value}」は、次の問題の答えです。違いを比べてください。`),
+      mixedUp.map((o) => el("p", { class: "explain" }, `${o.q} → ${o.correct}`))] : null,
+    deep ? [list("理由から理解する", deep.why), list("まちがえやすい点", deep.trap),
+      el("h3", {}, "覚え方"), el("p", { class: "memo" }, deep.memo)] : null,
+    lesson ? [el("h3", {}, "図解"), lessonBody(lesson)] : null,
+    similar.length ? button(`類題で確認する（${similar.length}問）`, () => onSimilar(similar), "primary") : null);
+}
+
+// ボタンを押すと、その場で深掘りを開く
+function deepButton(q, value, onSimilar) {
+  const box = el("div", {});
+  const open = button("この問題を深掘りする", () => { box.append(deepDive(q, value, onSimilar)); open.remove(); });
+  return [open, box];
+}
+
+function weakPage() {
+  const ids = weakIds();
+  const groups = LESSONS.map((l) => ({ l, ids: ids.filter((id) => QUESTIONS.get(id).lesson === l.id) }))
+    .filter((g) => g.ids.length).sort((a, b) => b.ids.length - a.ids.length);
+  const calc = ids.filter((id) => QUESTIONS.get(id).generator);
+  show(el("section", { class: "card" },
+    el("h2", {}, "まちがえた問題の深掘り"),
+    el("p", {}, ids.length ? "直近でまちがえた問題を、内容ごとにまとめています。正解すると一覧から消えます。" : "今は、まちがえた問題はありません。"),
+    groups.map((g) => el("details", {},
+      el("summary", {}, `${g.l.title}（${g.ids.length}問）`),
+      g.ids.map((id) => {
+        const q = QUESTIONS.get(id);
+        return el("div", { class: "weak-item" },
+          el("p", { class: "question" }, q.q),
+          el("p", {}, `正しい答え：${q.correct}`),
+          el("p", { class: "explain" }, q.exp),
+          deepButton(q, null, (list) => startQuiz(list, `類題：${g.l.title}`)));
+      }),
+      button("この内容を解き直す", () => startQuiz(shuffle(g.ids), g.l.title), "primary"))),
+    calc.length ? button(`計算問題を解き直す（${calc.length}種類）`, () => startQuiz(shuffle(calc), "計算問題の解き直し"), "primary") : null,
+    button("ホームへ", home)));
+}
+
 // ---- ホーム ----
 function home() {
   const due = dueIds().length;
@@ -148,6 +205,7 @@ function home() {
       button("すきま時間 5問", () => startQuiz(mixed(5), "すきま時間 5問"), "primary"),
       button(`今日の復習（${due}問）`, () => startQuiz(shuffle(dueIds()).slice(0, 20), "今日の復習")),
       button(`まちがえた問題（${weak}問）`, () => startQuiz(shuffle(weakIds()).slice(0, 20), "まちがえた問題")),
+      button("まちがえた内容を深掘り", weakPage),
     ),
     worst && el("section", { class: "card warn" },
       el("p", {}, `理解不足の可能性：${SUBJECTS[worst.k].name}（正答率${worst.rate}%）`),
@@ -224,7 +282,14 @@ function ask(session) {
       el("p", {}, `正しい答え：${q.correct}`),
       el("p", { class: "explain" }, q.exp),
     );
-    if (lesson) {
+    if (!ok) {
+      // 類題は今の出題の直後に差し込み、続きの問題は失わない
+      result.append(...deepButton(q, value, (ids) => {
+        const rest = session.list.slice(session.index + 1).filter((o) => !ids.includes(o.id));
+        session.list.splice(session.index + 1, Infinity, ...ids.map(instantiate), ...rest);
+        next();
+      }));
+    } else if (lesson) {
       const open = button("図解でくわしく見る", () => { detail.append(...lessonBody(lesson)); open.remove(); });
       result.append(open, detail);
     }
@@ -267,13 +332,12 @@ function finish(session) {
   if (wrong.length) {
     nodes.push(el("h2", {}, "まちがえた問題の解説"));
     for (const a of wrong) {
-      const lesson = LESSONS.find((l) => l.id === a.q.lesson);
       nodes.push(el("details", {},
         el("summary", {}, a.q.q),
         el("p", {}, `あなたの答え：${a.value === null ? "分からない" : a.value}`),
         el("p", {}, `正しい答え：${a.q.correct}`),
         el("p", { class: "explain" }, a.q.exp),
-        lesson && button("図解を見る", () => lessonPage(lesson))));
+        deepButton(a.q, a.value, (ids) => startQuiz(ids, "類題"))));
     }
   }
   nodes.push(button("ホームへ", home, "primary"));

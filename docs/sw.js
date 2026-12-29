@@ -2,9 +2,9 @@
 
 // オフライン利用のため、このアプリ自身のファイルだけを端末に保存します。
 // ファイルを更新したら VERSION を上げてください。
-const VERSION = "kou4-v1";
+const VERSION = "kou4-v2";
 const FILES = [
-  "./", "index.html", "style.css", "questions.js", "generators.js", "lessons.js", "app.js",
+  "./", "index.html", "style.css", "questions.js", "questions2.js", "generators.js", "lessons.js", "deep.js", "app.js",
   "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png",
   ...["exam", "system", "heat", "smoke", "mount", "coverage", "tube", "zone", "ring", "flow", "inspection", "ohm", "meter",
     "fig-heater", "fig-smoker", "fig-manometer", "fig-pump", "fig-button", "fig-megger", "fig-diff", "fig-photo"]
@@ -12,7 +12,7 @@ const FILES = [
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (e) => {
