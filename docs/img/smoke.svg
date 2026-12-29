@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" font-family="system-ui,sans-serif" font-size="13" fill="#1c2430">
+<rect width="360" height="200" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1f4e79"/></marker></defs>
+<text x="10" y="20" font-weight="bold">廊下（2種）：歩行距離30mごと</text>
+<rect x="10" y="35" width="340" height="50" fill="#f1f4f8" stroke="#1c2430"/>
+<g fill="#1f4e79"><circle cx="65" cy="60" r="8"/><circle cx="180" cy="60" r="8"/><circle cx="295" cy="60" r="8"/></g>
+<g stroke="#1f4e79" marker-end="url(#a)"><path d="M75,72 L170,72"/><path d="M190,72 L285,72"/></g>
+<g text-anchor="middle" font-size="11"><text x="122" y="52">30m以下</text><text x="237" y="52">30m以下</text><text x="38" y="102">端から15m以下</text></g>
+<text x="10" y="135" font-weight="bold">階段（2種）：垂直距離15mごと</text>
+<path d="M20,190 h30 v-10 h30 v-10 h30 v-10 h30 v-10" fill="none" stroke="#1c2430" stroke-width="2"/>
+<text x="180" y="170">1・2種は15m、3種は10m</text>
+</svg>

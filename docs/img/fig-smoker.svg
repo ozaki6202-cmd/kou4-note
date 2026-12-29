@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" font-family="system-ui,sans-serif" font-size="13" fill="#1c2430">
+<rect width="360" height="200" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1f4e79"/></marker></defs>
+<path d="M120,40 H240 L220,100 H140 Z" fill="#e3eefa" stroke="#1c2430" stroke-width="2"/><rect x="170" y="100" width="20" height="90" fill="#c9d1dc" stroke="#1c2430"/>
+<g fill="#aab3bf"><circle cx="165" cy="72" r="12"/><circle cx="182" cy="62" r="15"/><circle cx="200" cy="74" r="11"/></g>
+<text x="180" y="30" text-anchor="middle">煙</text>
+</svg>

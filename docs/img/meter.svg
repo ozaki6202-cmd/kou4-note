@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" font-family="system-ui,sans-serif" font-size="13" fill="#1c2430">
+<rect width="360" height="180" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1f4e79"/></marker></defs>
+<path d="M30,50 H330 V150 H30 Z" fill="none" stroke="#1c2430" stroke-width="2"/>
+<g fill="#fff" stroke="#1f4e79" stroke-width="2"><circle cx="120" cy="50" r="18"/><circle cx="250" cy="100" r="18"/><rect x="310" y="78" width="40" height="44"/><rect x="10" y="80" width="40" height="40"/></g>
+<path d="M250,50 V82 M250,118 V150" stroke="#1c2430" stroke-width="2"/>
+<g text-anchor="middle"><text x="120" y="55">A</text><text x="250" y="105">V</text><text x="330" y="105">負荷</text><text x="30" y="105">電源</text><text x="120" y="22">電流計は直列</text><text x="200" y="172">電圧計は並列</text></g>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 190" font-family="system-ui,sans-serif" font-size="13" fill="#1c2430">
+<rect width="360" height="190" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1f4e79"/></marker></defs>
+<path d="M180,15 L280,155 L80,155 Z" fill="#e3eefa" stroke="#1f4e79" stroke-width="2"/><path d="M130,85 L230,85 M180,85 L180,155" stroke="#1f4e79" stroke-width="2"/>
+<g text-anchor="middle" font-size="24"><text x="180" y="72">V</text><text x="140" y="130">I</text><text x="220" y="130">R</text></g>
+<g text-anchor="middle"><text x="180" y="180">求めたい文字を隠すと式になる</text></g>
+</svg>

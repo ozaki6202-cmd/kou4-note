@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 170" font-family="system-ui,sans-serif" font-size="13" fill="#1c2430">
+<rect width="360" height="170" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1f4e79"/></marker></defs>
+<g fill="#e3eefa" stroke="#1f4e79"><rect x="10" y="30" width="165" height="55" rx="6"/><rect x="185" y="30" width="165" height="55" rx="6"/><rect x="10" y="105" width="165" height="55" rx="6" fill="#fde7c2"/><rect x="185" y="105" width="165" height="55" rx="6" fill="#fde7c2"/></g>
+<g text-anchor="middle"><text x="180" y="18" font-weight="bold">点検する周期／報告する周期</text><text x="92" y="52">機器点検</text><text x="92" y="74">6か月に1回</text><text x="267" y="52">総合点検</text><text x="267" y="74">1年に1回</text><text x="92" y="127">特定の報告</text><text x="92" y="149">1年に1回</text><text x="267" y="127">非特定の報告</text><text x="267" y="149">3年に1回</text></g>
+</svg>

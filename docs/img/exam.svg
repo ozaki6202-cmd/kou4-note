@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 170" font-family="system-ui,sans-serif" font-size="13" fill="#1c2430">
+<rect width="360" height="170" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1f4e79"/></marker></defs>
+<g fill="#e3eefa" stroke="#1f4e79"><rect x="8" y="30" width="108" height="70" rx="6"/><rect x="126" y="30" width="108" height="70" rx="6"/><rect x="244" y="30" width="108" height="70" rx="6"/></g>
+<g text-anchor="middle"><text x="180" y="20" font-weight="bold">筆記 45問（四肢択一）</text><text x="62" y="55">法令</text><text x="62" y="80" font-size="18">15問</text><text x="180" y="55">基礎的知識</text><text x="180" y="80" font-size="18">10問</text><text x="298" y="55">構造・機能等</text><text x="298" y="80" font-size="18">20問</text>
+<text x="180" y="125" font-weight="bold">実技：鑑別 5問 ＋ 製図 2問</text><text x="180" y="150" fill="#b02a2a">各科目40%以上・全体60%以上・実技60%以上</text></g>
+</svg>

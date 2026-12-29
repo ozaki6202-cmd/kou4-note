@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" font-family="system-ui,sans-serif" font-size="13" fill="#1c2430">
+<rect width="360" height="210" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1f4e79"/></marker></defs>
+<g fill="#e3eefa" stroke="#1f4e79"><rect x="40" y="10" width="280" height="44" rx="6"/><rect x="40" y="82" width="280" height="36" rx="6" fill="#fde7c2"/><rect x="40" y="146" width="280" height="54" rx="6"/></g>
+<g stroke="#1f4e79" stroke-width="2" marker-end="url(#a)"><path d="M180,54 v26"/><path d="M180,118 v26"/></g>
+<g text-anchor="middle"><text x="180" y="28" font-weight="bold">着工届（甲種消防設備士）</text><text x="180" y="47">着手の10日前まで</text><text x="180" y="105">工事</text><text x="180" y="167" font-weight="bold">設置届（建物の関係者）</text><text x="180" y="190">完了から4日以内 → 検査</text></g>
+</svg>

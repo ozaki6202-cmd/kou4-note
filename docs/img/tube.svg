@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" font-family="system-ui,sans-serif" font-size="13" fill="#1c2430">
+<rect width="360" height="210" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1f4e79"/></marker></defs>
+<rect x="20" y="25" width="320" height="140" fill="#f1f4f8" stroke="#1c2430"/>
+<path d="M300,185 L300,140 L50,140 L50,50 L310,50 L310,140 L320,140 L320,185" fill="none" stroke="#d98a00" stroke-width="3"/>
+<rect x="290" y="178" width="40" height="24" fill="#e3eefa" stroke="#1f4e79"/>
+<g text-anchor="middle"><text x="180" y="18">天井を下から見た図</text><text x="180" y="45">空気管（熱で中の空気が膨張）</text><text x="180" y="100">相互間隔：耐火9m以下／他6m以下</text><text x="180" y="132">壁から1.5m以内</text><text x="250" y="195">検出部 →</text><text x="100" y="195">露出20m以上・100m以下</text></g>
+</svg>

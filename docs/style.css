@@ -1,0 +1,38 @@
+:root { --bg:#f4f6f8; --card:#fff; --text:#1c2430; --sub:#5b6675; --main:#1f4e79; --line:#d5dbe3; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#12161c; --card:#1c222b; --text:#e8ecf2; --sub:#a4aebc; --main:#7fb5e6; --line:#333c49; }
+}
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,sans-serif; line-height:1.7; padding-bottom:calc(72px + env(safe-area-inset-bottom)); }
+header { padding:10px 16px; border-bottom:1px solid var(--line); }
+h1 { margin:0; font-size:1.1rem; }
+h2 { font-size:1.05rem; margin:12px 0 8px; }
+main { max-width:640px; margin:0 auto; padding:12px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:12px; }
+.warn { border-color:#d98a00; border-width:2px; }
+button { display:block; width:100%; min-height:48px; margin:8px 0; padding:10px 14px; font:inherit; color:var(--text); background:var(--card); border:1px solid var(--line); border-radius:10px; cursor:pointer; }
+button:disabled { cursor:default; }
+button.primary { background:var(--main); border-color:var(--main); color:var(--card); font-weight:bold; }
+button.choice, button.row { text-align:left; }
+button.link { border:none; background:none; color:var(--sub); text-decoration:underline; }
+button.danger { color:#d03b3b; border-color:#d03b3b; }
+button.correct { border:3px solid #1a8a4a; font-weight:bold; }
+button.correct::after { content:" ○"; }
+button.wrong { border:3px solid #d03b3b; }
+button.wrong::after { content:" ×"; }
+.row small { display:block; color:var(--sub); }
+progress { width:100%; height:6px; accent-color:var(--main); }
+.meta { color:var(--sub); font-size:.85rem; margin:0 0 6px; }
+.question { font-weight:bold; }
+.verdict { font-size:1.3rem; font-weight:bold; margin:8px 0 0; }
+.verdict.ok { color:#1a8a4a; }
+.verdict.ng { color:#d03b3b; }
+.explain { border-left:4px solid var(--main); padding-left:10px; }
+.figure { display:block; width:100%; max-width:480px; margin:8px auto; background:#fff; border-radius:8px; }
+.table-wrap { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+th, td { border:1px solid var(--line); padding:4px 6px; text-align:left; }
+details { border-top:1px solid var(--line); padding:8px 0; }
+input[type=file] { width:100%; }
+nav { position:fixed; bottom:0; left:0; right:0; display:flex; background:var(--card); border-top:1px solid var(--line); padding-bottom:env(safe-area-inset-bottom); }
+nav button { border:none; border-radius:0; margin:0; min-height:56px; }

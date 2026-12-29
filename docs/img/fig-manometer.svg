@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" font-family="system-ui,sans-serif" font-size="13" fill="#1c2430">
+<rect width="360" height="220" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1f4e79"/></marker></defs>
+<path d="M140,20 V160 a40,40 0 0 0 80,0 V20" fill="none" stroke="#1c2430" stroke-width="22"/><path d="M140,20 V160 a40,40 0 0 0 80,0 V20" fill="none" stroke="#fff" stroke-width="16"/>
+<path d="M140,90 V160 a40,40 0 0 0 80,0 V90" fill="none" stroke="#6aa9e0" stroke-width="16"/>
+<g stroke="#1c2430"><path d="M170,50 h20 M170,70 h20 M165,90 h30 M170,110 h20 M170,130 h20"/></g>
+</svg>

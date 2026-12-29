@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 170" font-family="system-ui,sans-serif" font-size="13" fill="#1c2430">
+<rect width="360" height="170" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1f4e79"/></marker></defs>
+<rect x="30" y="30" width="300" height="100" fill="#f1f4f8" stroke="#1c2430"/>
+<g stroke="#1f4e79" stroke-dasharray="5 4"><line x1="130" y1="30" x2="130" y2="130"/><line x1="230" y1="30" x2="230" y2="130"/></g>
+<g fill="#1f4e79"><circle cx="80" cy="80" r="9"/><circle cx="180" cy="80" r="9"/><circle cx="280" cy="80" r="9"/></g>
+<g text-anchor="middle"><text x="180" y="20">例：床面積180㎡、感知面積70㎡</text><text x="180" y="155" font-weight="bold">180÷70＝2.57 → 切り上げて3個</text></g>
+</svg>
